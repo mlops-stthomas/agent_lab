@@ -25,7 +25,7 @@ cd 01_tool_agent
 
 ## The Scenario
 
-Jamie Chen (`STU001`) is a CS major asking the agent for help with course registration. Their record:
+Maya Patel (`STU001`) is a CS major asking the agent for help with course registration. Their record:
 
 - **Completed:** CS1100, CS2100, MATH1500
 - **Currently enrolled:** ENGL1010 (MWF 9:00–9:50), MATH2400 (TR 11:00–12:30)
@@ -54,7 +54,7 @@ All read tools are naturally idempotent. `enroll()` handles repeats by returning
 │   └── llm_provider.py            # GeminiProvider wrapper
 ├── data/
 │   ├── courses.json               # 18 courses across 6 departments
-│   ├── students.seed.json         # Read-only seed: Jamie's starting state
+│   ├── students.seed.json         # Read-only seed: Maya's starting state
 │   └── students.json              # Live state (rewritten on each run)
 └── prompts/
     └── templates.json             # System prompt

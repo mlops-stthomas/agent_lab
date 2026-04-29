@@ -97,8 +97,14 @@ class VerboseProvider:
                 print(_pretty_json(msg["result"], "        "))
         if tools:
             tool_names = [t["name"] for t in tools]
-            print(f"\n--- {len(tool_names)} tools registered (schemas sent with the request) ---")
-            print(f"  {', '.join(tool_names)}")
+            if self.call == 1:
+                print(f"\n--- {len(tool_names)} tool schemas (sent with every request) ---")
+                for t in tools:
+                    print(f"\n  {t['name']}:")
+                    print(_indent(json.dumps(t, indent=2), "    "))
+            else:
+                print(f"\n--- {len(tool_names)} tool schemas (printed on call #1) ---")
+                print(f"  {', '.join(tool_names)}")
         print(f"\n{bar}\n")
 
         response = self.inner.generate(system_prompt, messages, tools)
